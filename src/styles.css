@@ -3350,3 +3350,23 @@ body {
   letter-spacing: -0.02em;
   color: var(--foreground);
 }
+
+/* Floating Mobile Navigation Overlay */
+.mobile-nav-backdrop {
+  position: fixed;
+  inset: 64px 0 0 0;
+  z-index: 18;
+  background: rgba(5, 5, 5, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+.mobile-nav {
+  position: fixed;
+  top: 72px;
+  left: 16px;
+  right: 16px;
+  z-index: 19;
+  max-height: calc(100dvh - 88px);
+  overflow-y: auto;
+  margin-top: 0;
+}

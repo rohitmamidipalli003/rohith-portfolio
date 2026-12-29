@@ -90,6 +90,8 @@ function Header() {
 
   useEffect(() => {
     if (!menuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenuOpen(false);
     };
@@ -101,6 +103,7 @@ function Header() {
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("pointerdown", onPointerDown);
     return () => {
+      document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("pointerdown", onPointerDown);
     };
@@ -195,31 +198,42 @@ function Header() {
 
       <AnimatePresence>
         {menuOpen && (
-          <motion.nav
-            className="mobile-nav"
-            id="mobile-navigation"
-            aria-label="Mobile navigation"
-            initial={reduceMotion ? false : { opacity: 0, y: -10 }}
-            animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-            exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-          >
-            {navigation.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className={
-                  activeSection === item.id ? "mobile-nav-link is-active" : "mobile-nav-link"
-                }
-                aria-current={activeSection === item.id ? "location" : undefined}
-                onClick={closeMenu}
-              >
-                <span>{item.label}</span>
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            ))}
-            <p className="mobile-resume-note">Resume PDF coming soon</p>
-          </motion.nav>
+          <>
+            <motion.div
+              className="mobile-nav-backdrop"
+              aria-hidden="true"
+              onClick={closeMenu}
+              initial={reduceMotion ? false : { opacity: 0 }}
+              animate={reduceMotion ? undefined : { opacity: 1 }}
+              exit={reduceMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: 0.18 }}
+            />
+            <motion.nav
+              className="mobile-nav"
+              id="mobile-navigation"
+              aria-label="Mobile navigation"
+              initial={reduceMotion ? false : { opacity: 0, y: -10 }}
+              animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+            >
+              {navigation.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className={
+                    activeSection === item.id ? "mobile-nav-link is-active" : "mobile-nav-link"
+                  }
+                  aria-current={activeSection === item.id ? "location" : undefined}
+                  onClick={closeMenu}
+                >
+                  <span>{item.label}</span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              ))}
+              <p className="mobile-resume-note">Resume PDF coming soon</p>
+            </motion.nav>
+          </>
         )}
       </AnimatePresence>
     </header>
