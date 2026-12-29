@@ -147,7 +147,7 @@
     var(--background);
 }
 .container {
-  width: min(1120px, calc(100% - 64px));
+  width: min(1360px, calc(100% - 64px));
   margin-inline: auto;
 }
 .skip-link {
@@ -3369,4 +3369,374 @@ body {
   max-height: calc(100dvh - 88px);
   overflow-y: auto;
   margin-top: 0;
+}
+
+/* Wider Desktop Container & Equal-Width Projects Grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  width: 100%;
+}
+
+.project-card {
+  min-width: 0;
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* Project Screenshot Preview */
+.project-image-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.project-screenshot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 350ms ease;
+}
+
+.project-card:hover .project-screenshot {
+  transform: scale(1.04);
+}
+
+/* Premium Technology Logo Skills Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.skill-card {
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklab, var(--primary) 42%, var(--border));
+  box-shadow: 0 16px 34px color-mix(in oklab, black 14%, transparent);
+}
+
+.skill-logo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease;
+}
+
+.skill-logo-chip:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+}
+
+.skill-logo-img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: transform 200ms ease;
+}
+
+.skill-logo-chip:hover .skill-logo-img {
+  transform: scale(1.1);
+}
+
+.skill-concept-icon {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+@media (max-width: 1023px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Premium Technology Logo Skills Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.skill-card {
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklab, var(--primary) 42%, var(--border));
+  box-shadow: 0 16px 34px color-mix(in oklab, black 14%, transparent);
+}
+
+.skill-logo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease;
+}
+
+.skill-logo-chip:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+}
+
+.skill-logo-img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: transform 200ms ease;
+}
+
+.skill-logo-chip:hover .skill-logo-img {
+  transform: scale(1.1);
+}
+
+.skill-concept-icon {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+@media (max-width: 1023px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile & Tablet Hero: Portrait Above Content (<= 1023px) */
+@media (max-width: 1023px) {
+  .cinematic-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .cinematic-portrait-col {
+    order: -1;
+    justify-self: center;
+  }
+
+  .cinematic-portrait-frame {
+    width: min(300px, 100%);
+  }
+}
+
+@media (max-width: 767px) {
+  .cinematic-portrait-frame {
+    width: min(240px, 100%);
+  }
+}
+
+/* Mobile & Tablet Hero: Portrait Above Content (<= 1023px) */
+@media (max-width: 1023px) {
+  .cinematic-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .cinematic-portrait-col {
+    order: -1;
+    justify-self: center;
+  }
+
+  .cinematic-portrait-frame {
+    width: min(300px, 100%);
+  }
+}
+
+@media (max-width: 767px) {
+  .cinematic-portrait-frame {
+    width: min(240px, 100%);
+  }
+}
+
+/* Mobile & Tablet Hero Socials: Right-Aligned Between Portrait and Intro */
+@media (max-width: 1023px) {
+  .cinematic-socials {
+    order: -1;
+    align-self: flex-end;
+    margin-bottom: 14px;
+  }
+}
+
+/* Personalized Branded Page Loader */
+.page-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 42%, #1c1008 0%, #050505 70%);
+  color: #fafafa;
+  overflow: hidden;
+}
+
+.page-loader-glow {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.24), transparent 70%);
+  filter: blur(44px);
+  pointer-events: none;
+}
+
+.page-loader-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 360px;
+}
+
+.page-loader-avatar-wrap {
+  width: 92px;
+  height: 92px;
+  padding: 3px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f97316, #dc2626);
+  box-shadow: 0 0 28px rgba(249, 115, 22, 0.35);
+  margin-bottom: 18px;
+}
+
+.page-loader-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.page-loader-name {
+  margin: 0 0 6px;
+  font-size: 1.75rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: #fafafa;
+}
+
+.page-loader-title {
+  margin-bottom: 14px;
+  font-family: var(--font-code);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #f97316;
+}
+
+.page-loader-welcome {
+  margin: 0 0 6px;
+  font-size: 0.98rem;
+  color: #e4e4e7;
+}
+
+.page-loader-supporting {
+  margin: 0 0 20px;
+  font-size: 0.82rem;
+  color: #a1a1aa;
+}
+
+.page-loader-bar-track {
+  width: 180px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.page-loader-bar-fill {
+  width: 55%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f97316, #dc2626);
+}
+
+.page-loader-footer {
+  position: absolute;
+  bottom: 24px;
+  font-family: var(--font-code);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+/* Desktop Navbar Resume Button */
+.nav-resume-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--primary) 55%, var(--border));
+  background: transparent;
+  color: var(--foreground);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.nav-resume-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 12%, transparent);
+}
+
+.nav-resume-btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .nav-resume-btn {
+    display: none;
+  }
 }

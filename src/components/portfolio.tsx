@@ -179,6 +179,15 @@ function Header() {
         </nav>
 
         <div className="header-actions">
+          <a
+            className="nav-resume-btn"
+            href="/Rohith_Kumar_Mamidipalli_Resume.pdf"
+            download="Rohith_Kumar_Mamidipalli_Resume.pdf"
+            aria-label="Download Rohith Kumar Mamidipalli Resume PDF"
+          >
+            <Download size={15} aria-hidden="true" />
+            <span>Download Resume</span>
+          </a>
           <a className="nav-connect-btn" href="#contact">
             <span>Let&apos;s Connect</span>
             <ArrowUpRight size={15} aria-hidden="true" />
@@ -231,7 +240,16 @@ function Header() {
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
               ))}
-              <p className="mobile-resume-note">Resume PDF coming soon</p>
+              <a
+                className="mobile-nav-link"
+                href="/Rohith_Kumar_Mamidipalli_Resume.pdf"
+                download="Rohith_Kumar_Mamidipalli_Resume.pdf"
+                onClick={closeMenu}
+                aria-label="Download Rohith Kumar Mamidipalli Resume PDF"
+              >
+                <span>Download Resume</span>
+                <Download size={16} aria-hidden="true" />
+              </a>
             </motion.nav>
           </>
         )}
@@ -340,6 +358,15 @@ function Hero() {
             <a className="button button-secondary cinematic-cta-secondary" href="#projects">
               Explore My Work
             </a>
+            <a
+              className="button button-secondary cinematic-cta-secondary"
+              href="/Rohith_Kumar_Mamidipalli_Resume.pdf"
+              download="Rohith_Kumar_Mamidipalli_Resume.pdf"
+              aria-label="Download Rohith Kumar Mamidipalli Resume PDF"
+            >
+              <Download size={16} aria-hidden="true" />
+              <span>Download Resume</span>
+            </a>
           </motion.div>
 
           <motion.div
@@ -446,6 +473,39 @@ function About() {
   );
 }
 
+const TECH_LOGOS: Record<string, string> = {
+  Python: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
+  JavaScript:
+    "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
+  HTML5: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
+  CSS3: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
+  "React.js": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+  Bootstrap:
+    "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg",
+  "Tailwind CSS":
+    "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
+  Django: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg",
+  Flask: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg",
+  "Django REST Framework":
+    "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/djangorest/djangorest-original.svg",
+  MySQL: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg",
+  PostgreSQL:
+    "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg",
+  SQLite: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg",
+  Git: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg",
+  GitHub: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg",
+  "VS Code": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg",
+  Postman: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg",
+};
+
+function TechLogo({ name }: { name: string }) {
+  const src = TECH_LOGOS[name];
+  if (src) {
+    return <img src={src} alt="" aria-hidden="true" className="skill-logo-img" loading="lazy" />;
+  }
+  return <Code2 size={16} aria-hidden="true" className="skill-concept-icon" />;
+}
+
 function Skills() {
   return (
     <section className="section container" id="skills" aria-labelledby="skills-title">
@@ -457,16 +517,20 @@ function Skills() {
       />
       <div className="skills-grid">
         {skillGroups.map((group, index) => (
-          <Reveal className="skill-card" delay={index * 0.07} key={group.marker}>
+          <Reveal
+            className={`skill-card skill-card-tone-${group.marker}`}
+            delay={index * 0.07}
+            key={group.marker}
+          >
             <div className="skill-card-top">
               <span className="skill-marker">{group.marker}</span>
-              <Sparkles size={16} aria-hidden="true" />
             </div>
             <h3>{group.title}</h3>
             <div className="skill-tags">
               {group.skills.map((skill) => (
-                <span className="skill-tag" key={skill}>
-                  {skill}
+                <span className="skill-tag skill-logo-chip" key={skill}>
+                  <TechLogo name={skill} />
+                  <span>{skill}</span>
                 </span>
               ))}
             </div>
@@ -533,7 +597,18 @@ function Projects() {
       <div className="projects-grid">
         {projects.map((project, index) => (
           <Reveal className="project-card" delay={index * 0.08} key={project.number}>
-            <ProjectVisual type={project.visual} />
+            {project.image ? (
+              <div className="project-image-wrap">
+                <img
+                  src={project.image}
+                  alt={`${project.title} screenshot`}
+                  className="project-screenshot"
+                  loading="lazy"
+                />
+              </div>
+            ) : (
+              <ProjectVisual type={project.visual} />
+            )}
             <div className="project-card-content">
               <div className="project-card-meta">
                 <span>PROJECT {project.number}</span>
@@ -555,6 +630,42 @@ function Projects() {
                   {project.technologies.map((technology) => (
                     <span key={technology}>{technology}</span>
                   ))}
+                </div>
+              )}
+              {(project.github || project.liveDemo) && (
+                <div
+                  className="project-actions"
+                  style={{
+                    display: "flex",
+                    gap: "10px",
+                    marginTop: "16px",
+                    flexWrap: "wrap",
+                  }}
+                >
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="button button-secondary"
+                      aria-label={`View source code for ${project.title}`}
+                    >
+                      <Github size={15} aria-hidden="true" />
+                      <span>View Source</span>
+                    </a>
+                  )}
+                  {project.liveDemo && (
+                    <a
+                      href={project.liveDemo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="button button-primary"
+                      aria-label={`Open live demo for ${project.title}`}
+                    >
+                      <span>Live Demo</span>
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
               )}
             </div>
