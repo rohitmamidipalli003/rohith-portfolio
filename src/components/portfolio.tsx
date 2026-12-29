@@ -1,3 +1,4 @@
+import { ThemeToggle } from "./theme-toggle";
 import {
   ArrowDown,
   ArrowRight,
@@ -127,16 +128,11 @@ function Header() {
         </nav>
 
         <div className="header-actions">
-          <button
-            className="resume-button"
-            type="button"
-            disabled
-            aria-label="Resume download coming soon"
-            title="A resume file has not been provided yet"
-          >
-            <Download size={15} aria-hidden="true" />
-            <span>Resume soon</span>
-          </button>
+          <ThemeToggle />
+          <a className="nav-connect-btn" href="#contact">
+            <span>Let&apos;s Connect</span>
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
           <button
             className="menu-toggle"
             type="button"
@@ -164,6 +160,9 @@ function Header() {
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           ))}
+          <div className="mobile-theme-row">
+            <ThemeToggle showLabel />
+          </div>
           <p className="mobile-resume-note">Resume PDF coming soon</p>
         </nav>
       )}
@@ -193,119 +192,106 @@ function SectionHeading({
   );
 }
 
-function HeroVisual() {
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <motion.div
-      className="hero-visual"
-      role="img"
-      aria-label="A decorative terminal panel showing a learning log about Python, JavaScript, and problem solving"
-      animate={reduceMotion ? undefined : { y: [0, -7, 0] }}
-      transition={reduceMotion ? undefined : { duration: 7, repeat: Infinity, ease: "easeInOut" }}
-    >
-      <div className="visual-grid" aria-hidden="true" />
-      <div className="visual-orbit orbit-one" aria-hidden="true" />
-      <div className="visual-orbit orbit-two" aria-hidden="true" />
-      <div className="terminal-card">
-        <div className="terminal-topbar">
-          <div className="terminal-dots" aria-hidden="true"><i /><i /><i /></div>
-          <span className="terminal-path">~/learning-log</span>
-          <span className="terminal-language">JS</span>
-        </div>
-        <div className="terminal-content">
-          <div className="terminal-context"><span>01</span><span>learning-log.js</span></div>
-          <div className="code-row"><span className="line-number">01</span><code><b>const</b> <strong>focus</strong> = [</code></div>
-          <div className="code-row code-indent"><span className="line-number">02</span><code><em>"Python"</em>,</code></div>
-          <div className="code-row code-indent"><span className="line-number">03</span><code><em>"JavaScript"</em>,</code></div>
-          <div className="code-row code-indent"><span className="line-number">04</span><code><em>"Problem solving"</em></code></div>
-          <div className="code-row"><span className="line-number">05</span><code>];</code></div>
-          <div className="code-spacer" />
-          <div className="code-row"><span className="line-number">06</span><code><b>const</b> <strong>approach</strong> = <em>"learn → build → repeat"</em>;</code></div>
-          <div className="terminal-output"><span className="terminal-prompt">›</span> one concept at a time<span className="cursor-block" /></div>
-        </div>
-        <div className="terminal-status"><span><i /> Learning in progress</span><span>UTF-8</span></div>
-      </div>
-      <div className="float-tag tag-python"><span className="tag-glyph">Py</span><span>Python</span></div>
-      <div className="float-tag tag-bca"><span className="tag-glyph tag-glyph-cyan"><BookOpen size={15} /></span><span>BCA Graduate</span></div>
-      <div className="visual-caption"><span className="caption-line" />Curiosity, in progress</div>
-    </motion.div>
-  );
-}
-
 function Hero() {
   const reduceMotion = useReducedMotion();
-  const entrance = reduceMotion ? false : { opacity: 0, y: 20 };
+  const [imgError, setImgError] = useState(false);
+
+  const entrance = reduceMotion ? false : { opacity: 0, y: 18 };
   const enter = reduceMotion ? undefined : { opacity: 1, y: 0 };
 
   return (
-    <section className="hero-section container" id="home" aria-labelledby="hero-title">
-      <div className="hero-copy">
+    <section className="cinematic-hero" id="home" aria-labelledby="hero-title">
+      <div className="cinematic-ambient-bg" aria-hidden="true" />
+      <div className="container cinematic-hero-grid">
+        <div className="cinematic-hero-copy">
+          <motion.span
+            className="cinematic-eyebrow"
+            initial={entrance}
+            animate={enter}
+            transition={{ duration: 0.5, delay: 0.06 }}
+          >
+            SOFTWARE DEVELOPER
+          </motion.span>
+
+          <motion.h1
+            id="hero-title"
+            className="cinematic-headline"
+            initial={entrance}
+            animate={enter}
+            transition={{ duration: 0.6, delay: 0.14 }}
+          >
+            Hi, I&apos;m Rohith.
+            <br />
+            Building Modern
+            <br />
+            <span className="cinematic-headline-serif">Digital Experiences.</span>
+          </motion.h1>
+
+          <motion.p
+            className="cinematic-description"
+            initial={entrance}
+            animate={enter}
+            transition={{ duration: 0.55, delay: 0.24 }}
+          >
+            {portfolio.heroDescription}
+          </motion.p>
+
+          <motion.div
+            className="cinematic-actions"
+            initial={entrance}
+            animate={enter}
+            transition={{ duration: 0.55, delay: 0.32 }}
+          >
+            <a className="button button-primary cinematic-cta-primary" href="#contact">
+              Let&apos;s Connect <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+            <a className="button button-secondary cinematic-cta-secondary" href="#projects">
+              Explore My Work
+            </a>
+          </motion.div>
+
+          <motion.div
+            className="cinematic-socials"
+            initial={entrance}
+            animate={enter}
+            transition={{ duration: 0.55, delay: 0.4 }}
+          >
+            <SocialLink href={portfolio.github} label="GitHub profile" external>
+              <Github size={17} />
+            </SocialLink>
+            <SocialLink href={portfolio.linkedin} label="LinkedIn profile" external>
+              <Linkedin size={17} />
+            </SocialLink>
+            <SocialLink href={`mailto:${portfolio.email}`} label="Email Rohith">
+              <Mail size={17} />
+            </SocialLink>
+          </motion.div>
+        </div>
+
         <motion.div
-          className="hero-kicker"
-          initial={entrance}
-          animate={enter}
-          transition={{ duration: 0.55, delay: 0.08 }}
+          className="cinematic-portrait-col"
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
+          animate={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
+          transition={{ duration: 0.75, delay: 0.18, ease: "easeOut" }}
         >
-          <span className="availability-dot" />
-          <span>Exploring entry-level opportunities</span>
-          <span className="kicker-divider" />
-          <span className="kicker-location"><MapPin size={13} aria-hidden="true" /> India</span>
-        </motion.div>
-        <motion.h1
-          id="hero-title"
-          initial={entrance}
-          animate={enter}
-          transition={{ duration: 0.65, delay: 0.16 }}
-        >
-          Hi, I&apos;m<br />
-          <span className="hero-name">Rohith Kumar.</span>
-        </motion.h1>
-        <motion.p
-          className="hero-lead"
-          initial={entrance}
-          animate={enter}
-          transition={{ duration: 0.6, delay: 0.25 }}
-        >
-          Aspiring Software Developer building my future through code, curiosity, and continuous learning.
-        </motion.p>
-        <motion.p
-          className="hero-description"
-          initial={entrance}
-          animate={enter}
-          transition={{ duration: 0.6, delay: 0.33 }}
-        >
-          {portfolio.heroDescription}
-        </motion.p>
-        <motion.div
-          className="hero-actions"
-          initial={entrance}
-          animate={enter}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >
-          <a className="button button-primary" href="#projects">
-            Explore my work <ArrowRight size={17} aria-hidden="true" />
-          </a>
-          <a className="button button-secondary" href="#contact">Get in touch</a>
-        </motion.div>
-        <motion.div
-          className="hero-socials"
-          initial={entrance}
-          animate={enter}
-          transition={{ duration: 0.6, delay: 0.46 }}
-        >
-          <span className="socials-label">Find me on</span>
-          <SocialLink href={portfolio.github} label="GitHub profile" external><Github size={17} /></SocialLink>
-          <SocialLink href={portfolio.linkedin} label="LinkedIn profile" external><Linkedin size={17} /></SocialLink>
-          <SocialLink href={`mailto:${portfolio.email}`} label="Email Rohith"><Mail size={17} /></SocialLink>
+          <div className="cinematic-portrait-glow" aria-hidden="true" />
+          <div className="cinematic-portrait-frame">
+            {!imgError ? (
+              <img
+                src="/images/rohit-profile.png"
+                alt="Mamidipalli Rohith Kumar"
+                className="cinematic-portrait-img"
+                onError={() => setImgError(true)}
+              />
+            ) : (
+              <div className="cinematic-portrait-fallback" aria-label="RK Monogram">
+                <span className="cinematic-fallback-mark">RK<span>.</span></span>
+                <span className="cinematic-fallback-sub">Software Developer</span>
+              </div>
+            )}
+          </div>
         </motion.div>
       </div>
-      <HeroVisual />
-      <a className="scroll-cue" href="#about" aria-label="Scroll to About Me">
-        <span className="scroll-cue-line"><i /></span>
-        <span>Scroll to explore</span>
-        <ArrowDown size={14} aria-hidden="true" />
-      </a>
     </section>
   );
 }
