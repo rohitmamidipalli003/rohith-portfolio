@@ -45,19 +45,19 @@ This portfolio website is built with:
 
 ## 📚 Core Skills
 
-| Category | Skills |
-| :--- | :--- |
-| **Programming Languages** | Python, JavaScript |
-| **Web Technologies** | HTML5, CSS3 |
-| **Database** | DBMS |
-| **CS Fundamentals** | Data Structures & Algorithms, Operating Systems |
+| Category                  | Skills                                          |
+| :------------------------ | :---------------------------------------------- |
+| **Programming Languages** | Python, JavaScript                              |
+| **Web Technologies**      | HTML5, CSS3                                     |
+| **Database**              | DBMS                                            |
+| **CS Fundamentals**       | Data Structures & Algorithms, Operating Systems |
 
 ---
 
 ## 🚀 Project Showcase
 
 - **Personal Portfolio Website** — A modern, responsive portfolio built with React, TypeScript, and Tailwind CSS to showcase my skills, education, and software development journey.
-  - **Live Demo:** *Coming Soon*
+  - **Live Demo:** _Coming Soon_
   - **Repository:** [rohitmamidipalli003/rohith-portfolio](https://github.com/rohitmamidipalli003/rohith-portfolio)
 - **Upcoming Projects** — Additional practical software projects and experiments are currently in progress and will be documented here as they are completed.
 

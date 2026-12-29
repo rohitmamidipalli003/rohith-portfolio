@@ -31,20 +31,17 @@ export const highlights = [
   {
     number: "01",
     title: "Continuous Learning",
-    description:
-      "Always exploring new technologies and improving technical knowledge.",
+    description: "Always exploring new technologies and improving technical knowledge.",
   },
   {
     number: "02",
     title: "Problem Solving",
-    description:
-      "Interested in understanding challenges and developing logical solutions.",
+    description: "Interested in understanding challenges and developing logical solutions.",
   },
   {
     number: "03",
     title: "Building & Experimenting",
-    description:
-      "Enjoy learning through practical implementation and experimentation.",
+    description: "Enjoy learning through practical implementation and experimentation.",
   },
 ];
 

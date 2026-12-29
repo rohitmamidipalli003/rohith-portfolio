@@ -21,13 +21,17 @@ export function ThemeToggle({ showLabel = false, className = "" }: ThemeTogglePr
       className={`theme-toggle ${showLabel ? "theme-toggle-with-label" : ""} ${className}`.trim()}
     >
       <span className="theme-toggle-icon" aria-hidden="true">
-        <Sun className={`theme-icon theme-icon-sun ${isDark ? "is-hidden" : "is-active"}`} size={17} />
-        <Moon className={`theme-icon theme-icon-moon ${isDark ? "is-active" : "is-hidden"}`} size={17} />
+        <Sun
+          className={`theme-icon theme-icon-sun ${isDark ? "is-hidden" : "is-active"}`}
+          size={17}
+        />
+        <Moon
+          className={`theme-icon theme-icon-moon ${isDark ? "is-active" : "is-hidden"}`}
+          size={17}
+        />
       </span>
       {showLabel && (
-        <span className="theme-toggle-text">
-          {isDark ? "Light Mode" : "Dark Mode"}
-        </span>
+        <span className="theme-toggle-text">{isDark ? "Light Mode" : "Dark Mode"}</span>
       )}
     </button>
   );

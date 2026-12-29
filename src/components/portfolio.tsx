@@ -118,7 +118,12 @@ function Header() {
   return (
     <header className={scrolled ? "site-header is-scrolled" : "site-header"}>
       <div className="container header-inner">
-        <a className="brand" href="#home" onClick={closeMenu} aria-label="Rohit Kumar Mamidipalli, home">
+        <a
+          className="brand"
+          href="#home"
+          onClick={closeMenu}
+          aria-label="Rohit Kumar Mamidipalli, home"
+        >
           <img
             src="/images/rohit-profile.png"
             alt="Rohit Kumar Mamidipalli"
@@ -183,7 +188,9 @@ function Header() {
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className={activeSection === item.id ? "mobile-nav-link is-active" : "mobile-nav-link"}
+                className={
+                  activeSection === item.id ? "mobile-nav-link is-active" : "mobile-nav-link"
+                }
                 aria-current={activeSection === item.id ? "location" : undefined}
                 onClick={closeMenu}
               >
@@ -212,7 +219,10 @@ function SectionHeading({
 }) {
   return (
     <Reveal className="section-heading">
-      <div className="section-eyebrow"><span>{number}</span>{eyebrow}</div>
+      <div className="section-eyebrow">
+        <span>{number}</span>
+        {eyebrow}
+      </div>
       <div className="section-heading-row">
         <h2>{title}</h2>
         <p>{description}</p>
@@ -351,7 +361,9 @@ function Hero() {
               />
             ) : (
               <div className="cinematic-portrait-fallback" aria-label="RK Monogram">
-                <span className="cinematic-fallback-mark">RK<span>.</span></span>
+                <span className="cinematic-fallback-mark">
+                  RK<span>.</span>
+                </span>
                 <span className="cinematic-fallback-sub">Software Developer</span>
               </div>
             )}
@@ -363,7 +375,11 @@ function Hero() {
 }
 
 function About() {
-  const highlightIcons = [<BookOpen key="book" />, <BrainCircuit key="brain" />, <Boxes key="boxes" />];
+  const highlightIcons = [
+    <BookOpen key="book" />,
+    <BrainCircuit key="brain" />,
+    <Boxes key="boxes" />,
+  ];
 
   return (
     <section className="section container" id="about" aria-labelledby="about-title">
@@ -375,12 +391,17 @@ function About() {
       />
       <div className="about-layout">
         <Reveal className="about-copy">
-          {portfolio.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {portfolio.about.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </Reveal>
         <div className="highlight-grid">
           {highlights.map((item, index) => (
             <Reveal className="highlight-card" delay={index * 0.08} key={item.number}>
-              <div className="highlight-top"><span>{item.number}</span><span className="highlight-icon">{highlightIcons[index]}</span></div>
+              <div className="highlight-top">
+                <span>{item.number}</span>
+                <span className="highlight-icon">{highlightIcons[index]}</span>
+              </div>
               <h3>{item.title}</h3>
               <p>{item.description}</p>
             </Reveal>
@@ -398,32 +419,72 @@ function Skills() {
         number="02"
         eyebrow="The building blocks"
         title="Technical Skills"
-        description="Technologies and concepts I&apos;m familiar with."
+        description="Technologies and concepts I'm familiar with."
       />
       <div className="skills-grid">
         {skillGroups.map((group, index) => (
           <Reveal className="skill-card" delay={index * 0.07} key={group.marker}>
-            <div className="skill-card-top"><span className="skill-marker">{group.marker}</span><Sparkles size={16} aria-hidden="true" /></div>
+            <div className="skill-card-top">
+              <span className="skill-marker">{group.marker}</span>
+              <Sparkles size={16} aria-hidden="true" />
+            </div>
             <h3>{group.title}</h3>
             <div className="skill-tags">
-              {group.skills.map((skill) => <span className="skill-tag" key={skill}>{skill}</span>)}
+              {group.skills.map((skill) => (
+                <span className="skill-tag" key={skill}>
+                  {skill}
+                </span>
+              ))}
             </div>
           </Reveal>
         ))}
       </div>
-      <p className="skills-note"><span className="note-mark">*</span> Foundational knowledge, growing through practice.</p>
+      <p className="skills-note">
+        <span className="note-mark">*</span> Foundational knowledge, growing through practice.
+      </p>
     </section>
   );
 }
 
 function ProjectVisual({ type }: { type: "code" | "blocks" | "terminal" }) {
   if (type === "blocks") {
-    return <div className="project-art art-blocks" aria-hidden="true"><span /><span /><span /><span /><span /><span /><i /></div>;
+    return (
+      <div className="project-art art-blocks" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <span />
+        <span />
+        <span />
+        <i />
+      </div>
+    );
   }
   if (type === "terminal") {
-    return <div className="project-art art-terminal" aria-hidden="true"><Terminal size={27} /><span className="art-terminal-lines"><i /><i /><i /></span><span className="art-terminal-prompt">›</span></div>;
+    return (
+      <div className="project-art art-terminal" aria-hidden="true">
+        <Terminal size={27} />
+        <span className="art-terminal-lines">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="art-terminal-prompt">›</span>
+      </div>
+    );
   }
-  return <div className="project-art art-code" aria-hidden="true"><Code2 size={29} /><span className="art-code-lines"><i /><i /><i /><i /></span><Braces className="art-braces" size={40} /></div>;
+  return (
+    <div className="project-art art-code" aria-hidden="true">
+      <Code2 size={29} />
+      <span className="art-code-lines">
+        <i />
+        <i />
+        <i />
+        <i />
+      </span>
+      <Braces className="art-braces" size={40} />
+    </div>
+  );
 }
 
 function Projects() {
@@ -433,27 +494,46 @@ function Projects() {
         number="03"
         eyebrow="Selected work"
         title="Projects"
-        description="Things I&apos;ve built and explored."
+        description="Things I've built and explored."
       />
       <div className="projects-grid">
         {projects.map((project, index) => (
           <Reveal className="project-card" delay={index * 0.08} key={project.number}>
             <ProjectVisual type={project.visual} />
             <div className="project-card-content">
-              <div className="project-card-meta"><span>PROJECT {project.number}</span><span className={project.status === "In Progress" ? "project-status is-progress" : "project-status"}><i />{project.status}</span></div>
+              <div className="project-card-meta">
+                <span>PROJECT {project.number}</span>
+                <span
+                  className={
+                    project.status === "In Progress"
+                      ? "project-status is-progress"
+                      : "project-status"
+                  }
+                >
+                  <i />
+                  {project.status}
+                </span>
+              </div>
               <h3>{project.title}</h3>
               <p>{project.description}</p>
               {project.technologies.length > 0 && (
                 <div className="project-tags">
-                  {project.technologies.map((technology) => <span key={technology}>{technology}</span>)}
+                  {project.technologies.map((technology) => (
+                    <span key={technology}>{technology}</span>
+                  ))}
                 </div>
               )}
             </div>
-            <span className="project-corner" aria-hidden="true"><ArrowUpRight size={18} /></span>
+            <span className="project-corner" aria-hidden="true">
+              <ArrowUpRight size={18} />
+            </span>
           </Reveal>
         ))}
       </div>
-      <p className="projects-note"><span className="availability-dot" />Real project details will appear here as they&apos;re ready.</p>
+      <p className="projects-note">
+        <span className="availability-dot" />
+        Real project details will appear here as they&apos;re ready.
+      </p>
     </section>
   );
 }
@@ -470,13 +550,19 @@ function Education() {
       <div className="education-list">
         {education.map((item, index) => (
           <Reveal className="education-item" delay={index * 0.08} key={item.qualification}>
-            <div className="education-timeline"><span className={index === 0 ? "timeline-dot is-current" : "timeline-dot"} />{index < education.length - 1 && <span className="timeline-line" />}</div>
+            <div className="education-timeline">
+              <span className={index === 0 ? "timeline-dot is-current" : "timeline-dot"} />
+              {index < education.length - 1 && <span className="timeline-line" />}
+            </div>
             <div className="education-main">
               <span className="education-duration">{item.duration}</span>
               <h3>{item.qualification}</h3>
               <p>{item.institution}</p>
             </div>
-            <div className="education-grade"><span>GRADE</span><strong>{item.grade}</strong></div>
+            <div className="education-grade">
+              <span>GRADE</span>
+              <strong>{item.grade}</strong>
+            </div>
           </Reveal>
         ))}
       </div>
@@ -489,15 +575,30 @@ function Learning() {
     <section className="learning-section" id="learning" aria-labelledby="learning-title">
       <div className="container learning-inner">
         <Reveal className="learning-intro">
-          <div className="section-eyebrow"><span>05</span>In the making</div>
-          <h2 id="learning-title">Always Learning.<br /><span>Always Growing.</span></h2>
-          <p>I&apos;m continuously exploring software development concepts and improving my technical foundation.</p>
+          <div className="section-eyebrow">
+            <span>05</span>In the making
+          </div>
+          <h2 id="learning-title">
+            Always Learning.
+            <br />
+            <span>Always Growing.</span>
+          </h2>
+          <p>
+            I&apos;m continuously exploring software development concepts and improving my technical
+            foundation.
+          </p>
         </Reveal>
         <Reveal className="learning-topics" delay={0.12}>
-          <div className="learning-label"><span className="availability-dot" />Currently exploring</div>
+          <div className="learning-label">
+            <span className="availability-dot" />
+            Currently exploring
+          </div>
           <div className="topic-list">
             {learningInterests.map((interest, index) => (
-              <span className="topic-chip" key={interest}><span>{String(index + 1).padStart(2, "0")}</span>{interest}</span>
+              <span className="topic-chip" key={interest}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                {interest}
+              </span>
             ))}
           </div>
         </Reveal>
@@ -536,7 +637,7 @@ function Contact() {
   };
 
   const reduceMotion = useReducedMotion();
-  const letters = ["R", "o", "h", "i", "t"];
+  const letters = ["R", "o", "h", "i", "t", "h"];
 
   return (
     <footer className="cinematic-contact" id="contact" aria-labelledby="contact-title">
@@ -636,6 +737,7 @@ function Contact() {
         </Reveal>
       </div>
       <div className="container cinematic-footer-bar">
+        <p className="footer-copyright">© 2026 Rohit Kumar Mamidipalli</p>
         <div className="cinematic-footer-socials">
           <SocialLink href={portfolio.github} label="GitHub profile" external>
             <Github size={17} />
@@ -651,25 +753,9 @@ function Contact() {
 
       <div className="footer-rohith-bg" aria-hidden="true">
         {letters.map((char, index) => (
-          <motion.span
-            key={`${char}-${index}`}
-            className="footer-rohith-bg-char"
-            initial={reduceMotion ? false : { y: -48, opacity: 0 }}
-            whileInView={reduceMotion ? undefined : { y: 0, opacity: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={
-              reduceMotion
-                ? undefined
-                : {
-                    type: "spring",
-                    stiffness: 170,
-                    damping: 15,
-                    delay: index * 0.06,
-                  }
-            }
-          >
+          <span key={`${char}-${index}`} className="footer-rohith-bg-char">
             {char}
-          </motion.span>
+          </span>
         ))}
       </div>
     </footer>
@@ -714,20 +800,22 @@ export function Portfolio() {
           );
         }
 
-        const timelineItems = gsap.utils.toArray<HTMLElement>(".timeline-item");
-        if (timelineItems.length > 0) {
+        const footerLetters = gsap.utils.toArray<HTMLElement>(".footer-rohith-bg-char");
+        if (footerLetters.length > 0) {
           gsap.fromTo(
-            timelineItems,
-            { y: 24, opacity: 0 },
+            footerLetters,
+            { y: -64, rotation: -3, scale: 0.96, opacity: 0 },
             {
               y: 0,
+              rotation: 0,
+              scale: 1,
               opacity: 1,
-              stagger: 0.14,
-              duration: 0.65,
-              ease: "power2.out",
+              stagger: 0.06,
+              duration: 0.95,
+              ease: "bounce.out",
               scrollTrigger: {
-                trigger: "#education",
-                start: "top 75%",
+                trigger: "#contact",
+                start: "bottom bottom+=180",
                 once: true,
               },
             },
@@ -746,7 +834,9 @@ export function Portfolio() {
       {!reduceMotion && (
         <motion.div className="scroll-progress-bar" style={{ scaleX }} aria-hidden="true" />
       )}
-      <a className="skip-link" href="#main">Skip to content</a>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <Header />
       <main id="main">
         <Hero />
