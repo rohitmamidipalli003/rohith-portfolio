@@ -82,9 +82,29 @@ function SocialLink({
 }
 
 function Header() {
+  const reduceMotion = useReducedMotion();
   const [activeSection, setActiveSection] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -116,7 +136,7 @@ function Header() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className={scrolled ? "site-header is-scrolled" : "site-header"}>
+    <header ref={headerRef} className={scrolled ? "site-header is-scrolled" : "site-header"}>
       <div className="container header-inner">
         <a
           className="brand"
