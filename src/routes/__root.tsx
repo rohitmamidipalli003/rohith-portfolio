@@ -78,24 +78,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       {
-        title: "Mamidipalli Rohith Kumar | Software Developer",
+        title: "Rohit Kumar Mamidipalli | Software Developer",
       },
       {
         name: "description",
         content:
-          "Personal portfolio of Mamidipalli Rohith Kumar, showcasing technical skills, education, projects, and software development interests.",
+          "Personal portfolio of Rohit Kumar Mamidipalli, showcasing technical skills, education, projects, and software development interests.",
       },
-      { name: "author", content: "Mamidipalli Rohith Kumar" },
-      { name: "application-name", content: "Rohith Kumar Portfolio" },
+      { name: "author", content: "Rohit Kumar Mamidipalli" },
+      { name: "application-name", content: "Rohit Kumar Mamidipalli" },
       { name: "theme-color", content: "#12111b" },
       {
         property: "og:title",
-        content: "Mamidipalli Rohith Kumar | Software Developer",
+        content: "Rohit Kumar Mamidipalli — Software Developer Portfolio",
       },
       {
         property: "og:description",
         content:
-          "Personal portfolio of Mamidipalli Rohith Kumar, showcasing technical skills, education, projects, and software development interests.",
+          "Personal portfolio of Rohit Kumar Mamidipalli, showcasing technical skills, education, projects, and software development interests.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -109,11 +109,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/images/rohit-profile.png", type: "image/png" },
     ],
     scripts: [
       {
-        children: `(function(){try{var t=localStorage.getItem("rk-portfolio-theme");var theme=t==="dark"?"dark":"light";var r=document.documentElement;r.setAttribute("data-theme",theme);if(theme==="dark"){r.classList.add("dark");}else{r.classList.remove("dark");}}catch(e){document.documentElement.setAttribute("data-theme","light");}})();`,
+        children: `(function(){try{var t=localStorage.getItem("rk-portfolio-theme");var theme=t==="light"?"light":"dark";var r=document.documentElement;r.setAttribute("data-theme",theme);if(theme==="dark"){r.classList.add("dark");}else{r.classList.remove("dark");}}catch(e){document.documentElement.setAttribute("data-theme","dark");document.documentElement.classList.add("dark");}})();`,
       },
     ],
   }),

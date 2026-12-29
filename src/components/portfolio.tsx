@@ -1,4 +1,3 @@
-import { ThemeToggle } from "./theme-toggle";
 import {
   ArrowDown,
   ArrowRight,
@@ -19,8 +18,10 @@ import {
   Terminal,
   X,
 } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState, type ReactNode } from "react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import {
   education,
@@ -83,6 +84,14 @@ function SocialLink({
 function Header() {
   const [activeSection, setActiveSection] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
@@ -107,28 +116,41 @@ function Header() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="site-header">
+    <header className={scrolled ? "site-header is-scrolled" : "site-header"}>
       <div className="container header-inner">
-        <a className="brand" href="#home" onClick={closeMenu} aria-label="Rohith Kumar, home">
-          <span className="brand-mark">RK<span>.</span></span>
-          <span className="brand-caption">PORTFOLIO <span>2026</span></span>
+        <a className="brand" href="#home" onClick={closeMenu} aria-label="Rohit Kumar Mamidipalli, home">
+          <img
+            src="/images/rohit-profile.png"
+            alt="Rohit Kumar Mamidipalli"
+            className="nav-brand-avatar"
+          />
+          <span className="brand-name-text">Rohit Kumar</span>
         </a>
 
         <nav className="desktop-nav" aria-label="Main navigation">
-          {navigation.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className={activeSection === item.id ? "nav-link is-active" : "nav-link"}
-              aria-current={activeSection === item.id ? "location" : undefined}
-            >
-              {item.label}
-            </a>
-          ))}
+          {navigation.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={isActive ? "nav-link is-active" : "nav-link"}
+                aria-current={isActive ? "location" : undefined}
+              >
+                {item.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-indicator"
+                    className="nav-active-indicator"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="header-actions">
-          <ThemeToggle />
           <a className="nav-connect-btn" href="#contact">
             <span>Let&apos;s Connect</span>
             <ArrowUpRight size={15} aria-hidden="true" />
@@ -146,26 +168,33 @@ function Header() {
         </div>
       </div>
 
-      {menuOpen && (
-        <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">
-          {navigation.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className={activeSection === item.id ? "mobile-nav-link is-active" : "mobile-nav-link"}
-              aria-current={activeSection === item.id ? "location" : undefined}
-              onClick={closeMenu}
-            >
-              <span>{item.label}</span>
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          ))}
-          <div className="mobile-theme-row">
-            <ThemeToggle showLabel />
-          </div>
-          <p className="mobile-resume-note">Resume PDF coming soon</p>
-        </nav>
-      )}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.nav
+            className="mobile-nav"
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
+            initial={reduceMotion ? false : { opacity: 0, y: -10 }}
+            animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+            exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+          >
+            {navigation.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={activeSection === item.id ? "mobile-nav-link is-active" : "mobile-nav-link"}
+                aria-current={activeSection === item.id ? "location" : undefined}
+                onClick={closeMenu}
+              >
+                <span>{item.label}</span>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            ))}
+            <p className="mobile-resume-note">Resume PDF coming soon</p>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
@@ -195,12 +224,31 @@ function SectionHeading({
 function Hero() {
   const reduceMotion = useReducedMotion();
   const [imgError, setImgError] = useState(false);
+  const [parallax, setParallax] = useState({ x: 0, y: 0 });
 
   const entrance = reduceMotion ? false : { opacity: 0, y: 18 };
   const enter = reduceMotion ? undefined : { opacity: 1, y: 0 };
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (reduceMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
+    setParallax({ x: Number(x.toFixed(2)), y: Number(y.toFixed(2)) });
+  };
+
+  const handleMouseLeave = () => {
+    setParallax({ x: 0, y: 0 });
+  };
+
   return (
-    <section className="cinematic-hero" id="home" aria-labelledby="hero-title">
+    <section
+      className="cinematic-hero"
+      id="home"
+      aria-labelledby="hero-title"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
       <div className="cinematic-ambient-bg" aria-hidden="true" />
       <div className="container cinematic-hero-grid">
         <div className="cinematic-hero-copy">
@@ -271,14 +319,32 @@ function Hero() {
         <motion.div
           className="cinematic-portrait-col"
           initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
-          animate={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
-          transition={{ duration: 0.75, delay: 0.18, ease: "easeOut" }}
+          animate={
+            reduceMotion
+              ? undefined
+              : {
+                  opacity: 1,
+                  scale: 1,
+                  x: parallax.x,
+                  y: [parallax.y, parallax.y - 6, parallax.y],
+                }
+          }
+          transition={
+            reduceMotion
+              ? undefined
+              : {
+                  opacity: { duration: 0.75, delay: 0.18, ease: "easeOut" },
+                  scale: { duration: 0.75, delay: 0.18, ease: "easeOut" },
+                  x: { type: "spring", stiffness: 120, damping: 20 },
+                  y: { duration: 6, repeat: Infinity, ease: "easeInOut" },
+                }
+          }
         >
           <div className="cinematic-portrait-glow" aria-hidden="true" />
           <div className="cinematic-portrait-frame">
             {!imgError ? (
               <img
-                src="/images/rohit-profile.png"
+                src="/images/rohit-profile-cutout.png"
                 alt="Mamidipalli Rohith Kumar"
                 className="cinematic-portrait-img"
                 onError={() => setImgError(true)}
@@ -441,46 +507,245 @@ function Learning() {
 }
 
 function Contact() {
-  return (
-    <section className="section container contact-section" id="contact" aria-labelledby="contact-title">
-      <Reveal className="contact-card">
-        <div className="contact-glow" aria-hidden="true" />
-        <div className="contact-copy">
-          <div className="section-eyebrow"><span>06</span>Start a conversation</div>
-          <h2 id="contact-title">Let&apos;s Connect<span>.</span></h2>
-          <p>Have an opportunity, idea, or project to discuss? Feel free to reach out.</p>
-          <a className="button button-primary contact-cta" href={`mailto:${portfolio.email}`}>
-            <Mail size={17} aria-hidden="true" /> Email me <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-        </div>
-        <div className="contact-details">
-          <a className="contact-detail" href={`mailto:${portfolio.email}`}><span className="detail-icon"><Mail size={17} /></span><span><small>Email</small><strong>{portfolio.email}</strong></span><ArrowUpRight className="detail-arrow" size={16} /></a>
-          <a className="contact-detail" href={`tel:${portfolio.phone.replaceAll(" ", "")}`}><span className="detail-icon"><Phone size={17} /></span><span><small>Phone</small><strong>{portfolio.phone}</strong></span><ArrowUpRight className="detail-arrow" size={16} /></a>
-          <a className="contact-detail" href={portfolio.linkedin} target="_blank" rel="noreferrer"><span className="detail-icon"><Linkedin size={17} /></span><span><small>LinkedIn</small><strong>Connect with me</strong></span><ArrowUpRight className="detail-arrow" size={16} /></a>
-          <a className="contact-detail" href={portfolio.github} target="_blank" rel="noreferrer"><span className="detail-icon"><Github size={17} /></span><span><small>GitHub</small><strong>See my profile</strong></span><ArrowUpRight className="detail-arrow" size={16} /></a>
-        </div>
-      </Reveal>
-    </section>
-  );
-}
+  const [senderEmail, setSenderEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [statusNote, setStatusNote] = useState("");
 
-function Footer() {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError("");
+    setStatusNote("");
+
+    const trimmedEmail = senderEmail.trim();
+    const trimmedMessage = message.trim();
+
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+    if (trimmedMessage.length < 5) {
+      setError("Please enter a brief message (at least 5 characters).");
+      return;
+    }
+
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${trimmedEmail}`);
+    const body = encodeURIComponent(`From: ${trimmedEmail}\n\n${trimmedMessage}`);
+    window.location.href = `mailto:${portfolio.email}?subject=${subject}&body=${body}`;
+    setStatusNote("Opening your default email client to send this message.");
+  };
+
+  const reduceMotion = useReducedMotion();
+  const letters = ["R", "o", "h", "i", "t"];
+
   return (
-    <footer className="site-footer container">
-      <a className="footer-brand" href="#home" aria-label="Back to top"><span>RK.</span><small>Designed &amp; Built with curiosity.</small></a>
-      <p>© 2026 {portfolio.name}</p>
-      <div className="footer-links">
-        <a href={portfolio.github} target="_blank" rel="noreferrer" aria-label="GitHub profile"><Github size={16} /></a>
-        <a href={portfolio.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><Linkedin size={16} /></a>
-        <a className="back-top" href="#home">Back to top <ArrowUpRight size={14} /></a>
+    <footer className="cinematic-contact" id="contact" aria-labelledby="contact-title">
+      <div className="cinematic-contact-glow" aria-hidden="true" />
+
+      {/* Oversized Animated Marquee */}
+      <div className="contact-marquee" aria-hidden="true">
+        <div className="contact-marquee-track">
+          <span>
+            Let&apos;s build something <em className="marquee-serif">meaningful.</em>
+          </span>
+          <span>
+            Let&apos;s build something <em className="marquee-serif">meaningful.</em>
+          </span>
+          <span>
+            Let&apos;s build something <em className="marquee-serif">meaningful.</em>
+          </span>
+          <span>
+            Let&apos;s build something <em className="marquee-serif">meaningful.</em>
+          </span>
+        </div>
+      </div>
+
+      <div className="container cinematic-contact-grid">
+        {/* Left Column */}
+        <Reveal className="cinematic-contact-left">
+          <div className="contact-brand-id">
+            <span>ROHIT KUMAR MAMIDIPALLI</span>
+          </div>
+
+          <h2 id="contact-title" className="contact-headline">
+            Let&apos;s work <span className="contact-headline-serif">together!</span>
+          </h2>
+
+          <a className="contact-direct-email" href={`mailto:${portfolio.email}`}>
+            <Mail size={16} aria-hidden="true" />
+            <span>{portfolio.email}</span>
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+
+          <form className="contact-form" onSubmit={handleSubmit} noValidate>
+            <div className="contact-field">
+              <label htmlFor="contact-email">Email address</label>
+              <input
+                id="contact-email"
+                type="email"
+                value={senderEmail}
+                onChange={(e) => setSenderEmail(e.target.value)}
+                placeholder="you@example.com"
+                required
+                autoComplete="email"
+              />
+            </div>
+
+            <div className="contact-field">
+              <label htmlFor="contact-message">Message</label>
+              <textarea
+                id="contact-message"
+                rows={4}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Tell me about your opportunity or idea..."
+                required
+              />
+            </div>
+
+            {error && (
+              <p className="contact-form-error" role="alert">
+                {error}
+              </p>
+            )}
+            {statusNote && (
+              <p className="contact-form-status" role="status">
+                {statusNote}
+              </p>
+            )}
+
+            <button type="submit" className="button button-primary contact-submit-btn">
+              Send Message <ArrowUpRight size={16} aria-hidden="true" />
+            </button>
+          </form>
+        </Reveal>
+
+        {/* Right Column: Numbered Navigation */}
+        <Reveal className="cinematic-contact-right" delay={0.1}>
+          <nav className="contact-numbered-nav" aria-label="Footer section navigation">
+            {navigation.map((item, idx) => (
+              <a key={item.id} href={`#${item.id}`} className="contact-nav-row">
+                <span className="contact-nav-left">
+                  <ArrowRight className="contact-nav-arrow" size={16} aria-hidden="true" />
+                  <span>{item.label}</span>
+                </span>
+                <span className="contact-nav-num">0{idx + 1}</span>
+              </a>
+            ))}
+          </nav>
+        </Reveal>
+      </div>
+      <div className="container cinematic-footer-bar">
+        <div className="cinematic-footer-socials">
+          <SocialLink href={portfolio.github} label="GitHub profile" external>
+            <Github size={17} />
+          </SocialLink>
+          <SocialLink href={portfolio.linkedin} label="LinkedIn profile" external>
+            <Linkedin size={17} />
+          </SocialLink>
+          <SocialLink href={`mailto:${portfolio.email}`} label="Email Rohith">
+            <Mail size={17} />
+          </SocialLink>
+        </div>
+      </div>
+
+      <div className="footer-rohith-bg" aria-hidden="true">
+        {letters.map((char, index) => (
+          <motion.span
+            key={`${char}-${index}`}
+            className="footer-rohith-bg-char"
+            initial={reduceMotion ? false : { y: -48, opacity: 0 }}
+            whileInView={reduceMotion ? undefined : { y: 0, opacity: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={
+              reduceMotion
+                ? undefined
+                : {
+                    type: "spring",
+                    stiffness: 170,
+                    damping: 15,
+                    delay: index * 0.06,
+                  }
+            }
+          >
+            {char}
+          </motion.span>
+        ))}
       </div>
     </footer>
   );
 }
 
 export function Portfolio() {
+  const reduceMotion = useReducedMotion();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
+  useEffect(() => {
+    if (reduceMotion || typeof window === "undefined") return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(min-width: 1024px)", () => {
+        const projectsGrid = document.querySelector(".projects-grid") as HTMLElement | null;
+        if (projectsGrid) {
+          gsap.fromTo(
+            projectsGrid,
+            { x: 40, opacity: 0.85 },
+            {
+              x: 0,
+              opacity: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: "#projects",
+                start: "top 80%",
+                end: "top 25%",
+                scrub: 0.8,
+                invalidateOnRefresh: true,
+              },
+            },
+          );
+        }
+
+        const timelineItems = gsap.utils.toArray<HTMLElement>(".timeline-item");
+        if (timelineItems.length > 0) {
+          gsap.fromTo(
+            timelineItems,
+            { y: 24, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              stagger: 0.14,
+              duration: 0.65,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: "#education",
+                start: "top 75%",
+                once: true,
+              },
+            },
+          );
+        }
+      });
+
+      return () => mm.revert();
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, [reduceMotion]);
+
   return (
-    <div className="site-shell">
+    <div className="site-shell" ref={rootRef}>
+      {!reduceMotion && (
+        <motion.div className="scroll-progress-bar" style={{ scaleX }} aria-hidden="true" />
+      )}
       <a className="skip-link" href="#main">Skip to content</a>
       <Header />
       <main id="main">
@@ -490,9 +755,8 @@ export function Portfolio() {
         <Projects />
         <Education />
         <Learning />
-        <Contact />
       </main>
-      <Footer />
+      <Contact />
     </div>
   );
 }
